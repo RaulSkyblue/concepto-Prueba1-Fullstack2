@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pastelería 1000 Sabores</title>
+	<link href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="1.css">
+</head>
+<body>
+	<header>
+		<h1 class="titulo">Pastelería 1000 Sabores</h1>
+		<p class="subtitulo">Celebrando 50 años de dulzura y tradición</p>
+	</header>
+	<nav>
+		<button onclick="mostrarSeccion('catalogo')">Catálogo</button>
+		<button onclick="mostrarSeccion('registro')">Registro</button>
+		<button onclick="mostrarSeccion('carrito')">Carrito</button>
+		<button onclick="mostrarSeccion('blog')">Blog</button>
+	</nav>
+	<main>
+		<section id="catalogo" class="seccion">
+			<h2>Catálogo de Productos</h2>
+			<div id="filtros">
+				<label>Filtrar por categoría:
+					<select id="filtroCategoria" onchange="filtrarProductos()">
+						<option value="">Todas</option>
+						<option value="Tortas Cuadradas">Tortas Cuadradas</option>
+						<option value="Tortas Circulares">Tortas Circulares</option>
+						<option value="Postres Individuales">Postres Individuales</option>
+						<option value="Productos Sin Azúcar">Productos Sin Azúcar</option>
+						<option value="Pastelería Tradicional">Pastelería Tradicional</option>
+						<option value="Productos Sin Gluten">Productos Sin Gluten</option>
+						<option value="Productos Vegana">Productos Vegana</option>
+						<option value="Tortas Especiales">Tortas Especiales</option>
+					</select>
+				</label>
+			</div>
+			<div id="productos"></div>
+		</section>
+		<section id="registro" class="seccion" style="display:none;">
+			<h2>Registro de Usuario</h2>
+			<form id="formRegistro" onsubmit="registrarUsuario(event)">
+				<label>Nombre: <input type="text" name="nombre" required></label><br>
+				<label>Correo: <input type="email" name="correo" required></label><br>
+				<label>Edad: <input type="number" name="edad" required></label><br>
+				<label>Código de Descuento: <input type="text" name="codigo"></label><br>
+				<button type="submit">Registrarse</button>
+			</form>
+			<div id="mensajeRegistro"></div>
+		</section>
+		<section id="carrito" class="seccion" style="display:none;">
+			<h2>Carrito de Compras</h2>
+			<div id="carritoProductos"></div>
+			<div id="resumenCarrito"></div>
+			<button onclick="confirmarPedido()">Confirmar Pedido</button>
+		</section>
+		<section id="blog" class="seccion" style="display:none;">
+			<h2>Blog y Comunidad</h2>
+			<article>
+				<h3>Origen de nuestras recetas</h3>
+				<p>Descubre la historia y tradición detrás de cada producto.</p>
+			</article>
+			<article>
+				<h3>Consejos de repostería</h3>
+				<p>Recomendaciones y recetas de estudiantes de Duoc.</p>
+			</article>
+			<article>
+				<h3>Impacto comunitario</h3>
+				<p>Tu compra apoya a estudiantes y la comunidad local.</p>
+			</article>
+		</section>
+	</main>
+	<footer>
+		<p>&copy; 2025 Pastelería 1000 Sabores - Todos los derechos reservados</p>
+		<div>
+			<a href="#" onclick="compartirRedes()">Compartir en redes sociales</a>
+		</div>
+	</footer>
+	<script src="1.js"></script>
+</body>
+</html>
